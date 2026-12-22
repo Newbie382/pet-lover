@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using PetLover.Api.Models;
 using System.Xml;
 using System.Reflection;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PetLover.Api.Controllers
 {
@@ -31,6 +32,7 @@ namespace PetLover.Api.Controllers
             return Ok(product);
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult<Product>> Create(ProductDto dto)
         {
@@ -44,6 +46,7 @@ namespace PetLover.Api.Controllers
             return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
         }
 
+        [Authorize]
         [HttpPut("{id:long}")]
         public async Task<IActionResult> Update(long id, ProductDto dto)
         {
@@ -58,6 +61,7 @@ namespace PetLover.Api.Controllers
             return NoContent();
         }
 
+        [Authorize]
         [HttpDelete("{id:long}")]
         public async Task<IActionResult> Delete(long id)
         {
